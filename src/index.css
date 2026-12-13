@@ -571,3 +571,9 @@ textarea.input {
   margin-left: auto;
   z-index: 60;
 }
+.nav-button {
+  background: none;
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+}
