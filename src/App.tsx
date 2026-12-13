@@ -1,33 +1,26 @@
-import { useEffect, useState } from 'react';
-import { fetchMovies } from './services/movieService';
-import type { Movie } from './types/movie';
+import { Route, Routes } from 'react-router-dom';
+import Layout from './components/Layout';
+import HomePage from './pages/HomePage';
+import MoviesPage from './pages/MoviesPage';
+import MovieDetailPage from './pages/MovieDetailPage';
+import AddMoviePage from './pages/AddMoviePage';
+import EditMoviePage from './pages/EditMoviePage';
+import LoginPage from './pages/LoginPage';
+import NotFoundPage from './pages/NotFoundPage';
 
 function App() {
-  const [movies, setMovies] = useState<Movie[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => {
-    fetchMovies()
-      .then(setMovies)
-      .catch((err: Error) => setError(err.message))
-      .finally(() => setIsLoading(false));
-  }, []);
-
-  if (isLoading) return <p>Loading movies…</p>;
-  if (error) return <p role="alert">{error}</p>;
-
   return (
-    <main>
-      <h1>Movies loaded: {movies.length}</h1>
-      <ul>
-        {movies.map((movie) => (
-          <li key={movie.id}>
-            {movie.title} ({movie.year})
-          </li>
-        ))}
-      </ul>
-    </main>
+    <Routes>
+      <Route element={<Layout />}>
+        <Route index element={<HomePage />} />
+        <Route path="movies" element={<MoviesPage />} />
+        <Route path="movies/new" element={<AddMoviePage />} />
+        <Route path="movies/:id" element={<MovieDetailPage />} />
+        <Route path="movies/:id/edit" element={<EditMoviePage />} />
+        <Route path="login" element={<LoginPage />} />
+        <Route path="*" element={<NotFoundPage />} />
+      </Route>
+    </Routes>
   );
 }
 
